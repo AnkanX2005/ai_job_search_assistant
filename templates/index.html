@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Job Search Assistant</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        textarea { width: 100%; height: 150px; }
+        button { padding: 10px 20px; }
+        .box { margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<h1>🤖 AI Job Search Assistant</h1>
+
+<form method="POST">
+
+    <label>Job Keyword</label><br>
+    <input name="job_keyword" placeholder="job_keyword" value="Data Scientist"><br><br>
+
+    <label>Your Profile</label><br>
+    <textarea name="candidate_profile"
+      placeholder="Describe your skills, experience, and projects..."></textarea><br><br>
+
+    <h3>Available Jobs</h3>
+
+    {% if jobs %}
+        {% for job in jobs %}
+            <input type="radio" name="selected_job" placeholder="selected_job" value="{{ loop.index0 }}">
+            <b>{{ job.title }}</b> — {{ job.company }} ({{ job.location }})<br>
+        {% endfor %}
+        <br>
+    {% endif %}
+
+    <button type="submit">Run AI Agents</button>
+
+</form>
+
+
+{% if selected_job %}
+<hr>
+<h2>📌 Selected Job</h2>
+<p><b>{{ selected_job.title }}</b></p>
+<p>{{ selected_job.company }} — {{ selected_job.location }}</p>
+<p><a href="{{ selected_job.url }}" target="_blank">Job Link</a></p>
+{% endif %}
+
+{% if result %}
+<hr>
+<h2>📄 AI-Generated Application Materials</h2>
+<pre>{{ result }}</pre>
+{% endif %}
+
+{% if saved_path %}
+<p>✅ Saved to {{ saved_path }}</p>
+{% endif %}
+
+
+</body>
+</html>
